@@ -1,0 +1,24 @@
+name: Blogger Movie Site Feed & Search Sync
+
+on:
+  push:
+    branches: [ main ]
+  schedule:
+    # Runs daily at 06:00 UTC for free on GitHub Actions
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync-blogger-movie-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Blogger Sitemap & RSS Feed Health
+        run: |
+          curl -fsSL "https://theworldofmoveis.blogspot.com//sitemap.xml" > /dev/null && echo "Blogger sitemap.xml OK"
+          curl -fsSL "https://theworldofmoveis.blogspot.com//feeds/posts/default?alt=rss" > /dev/null && echo "Blogger RSS feed OK"
+
+      - name: Ping PubSubHubbub / WebSub for Instant Google Feed Discovery
+        run: |
+          curl -X POST "https://pubsubhubbub.appspot.com/" \
+            -d "hub.mode=publish" \
+            -d "hub.url=https://theworldofmoveis.blogspot.com//feeds/posts/default"
