@@ -1,0 +1,32 @@
+<!-- Paste inside Blogger -> Theme -> Edit HTML just before </head> -->
+<b:if cond='data:view.isHomepage'>
+  <meta name='description' content='Latest Bangla, Bollywood, South Indian, and Hollywood movie reviews, release dates, trailer breakdowns, and OTT streaming guides.'/>
+  <meta name='keywords' content='bangla new movie review 2026, upcoming movie trailer, south hindi dubbed movie info, ott release date bangla, top thriller movies list'/>
+</b:if>
+<meta name='robots' content='index, follow, max-image-preview:large'/>
+<meta property='og:site_name' content='CinemaPulse BD — Movie Reviews & Trailers'/>
+<meta property='og:title' expr:content='data:view.title.escaped'/>
+<meta name='twitter:card' content='summary_large_image'/>
+
+<!-- Google & AI Search Schema (WebSite SearchAction + Movie Site Identity) -->
+<script type='application/ld+json'>
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "CinemaPulse BD — Movie Reviews & Trailers",
+      "url": "https://theworldofmoveis.blogspot.com/",
+      "description": "Latest Bangla, Bollywood, South Indian, and Hollywood movie reviews, release dates, trailer breakdowns, and OTT streaming guides.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://theworldofmoveis.blogspot.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      },
+      "sameAs": [
+  "https://yourmoviesite.blogspot.com"
+]
+    }
+  ]
+}
+</script>
